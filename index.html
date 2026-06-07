@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Here &amp; Now — HSR Layout, Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#F5EFE0;
+  --orange:#D45D2A;
+  --orange-light:#E8835A;
+  --dark:#0E0B08;
+  --brown:#5C3D2E;
+  --muted:#8A7060;
+  --white:#FDFAF4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--dark);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:28px 60px}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:1rem;font-style:italic;color:rgba(245,239,224,0.7);letter-spacing:0.05em}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:'DM Sans',sans-serif;font-size:0.68rem;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:rgba(245,239,224,0.35);text-decoration:none;transition:color 0.3s}
+.nav-links a:hover{color:var(--orange-light)}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:var(--dark)}
+
+/* animated glow orbs — CSS only, no JS, no lag */
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(212,93,42,0.28) 0%,transparent 65%);top:-180px;left:-140px;animation:orb1 14s ease-in-out infinite}
+.orb-2{width:550px;height:550px;background:radial-gradient(circle,rgba(92,61,46,0.45) 0%,transparent 65%);bottom:-120px;right:-120px;animation:orb2 18s ease-in-out infinite}
+.orb-3{width:380px;height:380px;background:radial-gradient(circle,rgba(232,131,90,0.18) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:orb3 10s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0)}40%{transform:translate(70px,50px)}70%{transform:translate(-40px,80px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,-70px)}}
+@keyframes orb3{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.6}50%{transform:translate(-50%,-50%) scale(1.5);opacity:1}}
+
+/* grain texture */
+.hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:0.5}
+
+/* horizontal accent lines */
+.hero-lines{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-lines::before,.hero-lines::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(212,93,42,0.12) 25%,rgba(212,93,42,0.12) 75%,transparent 100%)}
+.hero-lines::before{top:28%}
+.hero-lines::after{bottom:26%}
+
+.hero-content{position:relative;z-index:10;text-align:center;padding:0 40px}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:'DM Sans',sans-serif;font-size:0.62rem;font-weight:300;letter-spacing:0.45em;text-transform:uppercase;color:var(--orange-light);margin-bottom:40px;opacity:0;animation:fadeup 0.9s ease 0.2s forwards}
+.hero-eyebrow span{display:inline-block;width:28px;height:1px;background:var(--orange-light);opacity:0.4}
+
+/* GIANT TITLE */
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(100px,16vw,240px);line-height:0.82;color:var(--cream);letter-spacing:-0.01em;opacity:0;animation:fadeup 1s ease 0.35s forwards}
+.title-hollow{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(245,239,224,0.18);letter-spacing:0.06em}
+.title-serif{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(64px,9.5vw,150px);color:var(--orange);letter-spacing:-0.02em;line-height:1.05;margin-top:8px}
+
+/* pill tags */
+.hero-tags{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:52px;flex-wrap:wrap;opacity:0;animation:fadeup 0.8s ease 0.7s forwards}
+.tag-pill{font-family:'DM Sans',sans-serif;font-size:0.66rem;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(245,239,224,0.4);border:1px solid rgba(245,239,224,0.09);padding:8px 18px;border-radius:100px;background:rgba(255,255,255,0.02)}
+.tag-pill.hot{color:var(--orange-light);border-color:rgba(212,93,42,0.28);background:rgba(212,93,42,0.06)}
+
+/* CTAs */
+.hero-cta-row{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:56px;opacity:0;animation:fadeup 0.8s ease 0.9s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:12px;font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:400;letter-spacing:0.25em;text-transform:uppercase;color:var(--dark);background:var(--cream);padding:18px 44px;text-decoration:none;transition:all 0.35s cubic-bezier(0.76,0,0.24,1)}
+.btn-primary:hover{background:var(--orange);color:var(--white);gap:20px}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,239,224,0.4);text-decoration:none;border-bottom:1px solid rgba(245,239,224,0.12);padding-bottom:4px;transition:all 0.3s}
+.btn-ghost:hover{color:var(--cream);border-color:rgba(245,239,224,0.35)}
+
+/* side floating text */
+.float-l,.float-r{position:absolute;z-index:10;opacity:0;animation:fadein 1.2s ease 1.3s forwards}
+.float-l{left:52px;bottom:110px}
+.float-r{right:52px;top:50%;transform:translateY(-50%)}
+.vtext{font-family:'DM Sans',sans-serif;font-size:0.58rem;font-weight:300;letter-spacing:0.4em;text-transform:uppercase;color:rgba(245,239,224,0.2);writing-mode:vertical-rl}
+.rating-stars{font-size:0.75rem;color:var(--orange);letter-spacing:2px;margin-bottom:4px;text-align:right}
+.rating-sub{font-family:'DM Sans',sans-serif;font-size:0.58rem;font-weight:300;letter-spacing:0.14em;color:rgba(245,239,224,0.22);text-transform:uppercase;text-align:right}
+
+/* scroll indicator */
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadein 1s ease 1.6s forwards}
+.scroll-bar{width:1px;height:50px;background:linear-gradient(to bottom,rgba(212,93,42,0.8),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top;opacity:1}55%{transform:scaleY(1);transform-origin:top;opacity:1}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+.scroll-lbl{font-family:'DM Sans',sans-serif;font-size:0.56rem;letter-spacing:0.38em;text-transform:uppercase;color:rgba(245,239,224,0.18)}
+
+@keyframes fadeup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* MARQUEE */
+.marquee-strip{background:var(--orange);padding:14px 0;overflow:hidden;display:flex}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap}
+.marquee-item{display:inline-flex;align-items:center;gap:20px;padding:0 36px;font-family:'Instrument Serif',serif;font-style:italic;font-size:0.95rem;color:var(--white)}
+.mdot{width:5px;height:5px;background:rgba(255,255,255,0.45);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.about-l{background:var(--dark);padding:100px 80px;position:relative;overflow:hidden}
+.about-l::after{content:'NOW';position:absolute;bottom:-60px;left:-20px;font-family:'Bebas Neue',sans-serif;font-size:220px;color:rgba(255,255,255,0.022);pointer-events:none;user-select:none;line-height:1}
+.sec-num{font-family:'DM Sans',sans-serif;font-size:0.6rem;letter-spacing:0.42em;text-transform:uppercase;color:var(--orange-light);margin-bottom:48px;display:flex;align-items:center;gap:16px}
+.sec-num::before{content:'';width:36px;height:1px;background:var(--orange-light);opacity:0.4}
+.about-title{font-family:'Playfair Display',serif;font-size:clamp(34px,3.8vw,56px);font-weight:400;font-style:italic;color:var(--white);line-height:1.2;margin-bottom:30px}
+.about-title strong{font-style:normal;color:var(--orange-light);font-weight:700}
+.about-body{font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:300;line-height:1.9;color:rgba(253,250,244,0.48);max-width:400px}
+.about-stats{display:flex;gap:40px;margin-top:60px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.07)}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:46px;color:var(--orange);line-height:1}
+.stat-l{font-family:'DM Sans',sans-serif;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(253,250,244,0.28);margin-top:4px}
+.about-r{padding:100px 80px;display:flex;flex-direction:column;justify-content:center}
+.quote-block{padding-left:26px;border-left:2px solid var(--orange);margin-bottom:48px}
+.quote-text{font-family:'Playfair Display',serif;font-size:1.55rem;font-style:italic;font-weight:400;line-height:1.5;color:var(--dark)}
+.quote-author{margin-top:14px;font-family:'DM Sans',sans-serif;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted)}
+.feats{list-style:none;display:flex;flex-direction:column;gap:20px}
+.feats li{display:flex;align-items:flex-start;gap:14px;font-family:'DM Sans',sans-serif;font-size:0.87rem;font-weight:300;color:var(--brown);line-height:1.7}
+.fi{width:30px;height:30px;background:var(--orange);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+
+/* MENU */
+.menu{background:var(--cream);padding:120px 60px}
+.menu-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px}
+.sec-lbl{font-family:'DM Sans',sans-serif;font-size:0.6rem;letter-spacing:0.42em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,8vw,100px);color:var(--dark);line-height:0.9}
+.menu-tabs{display:flex;gap:4px;background:var(--dark);padding:4px}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(253,250,244,0.38);background:transparent;border:none;padding:10px 22px;cursor:pointer;transition:all 0.3s}
+.tab-btn.active{background:var(--orange);color:var(--white)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.menu-card{background:var(--white);padding:38px;position:relative;overflow:hidden;transition:all 0.4s ease;cursor:pointer}
+.menu-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:var(--orange);transform:translateY(100%);transition:transform 0.42s cubic-bezier(0.76,0,0.24,1);z-index:0}
+.menu-card:hover::before{transform:translateY(0)}
+.menu-card>*{position:relative;z-index:1}
+.menu-card:hover .mi-name,.menu-card:hover .mi-desc{color:var(--white)}
+.menu-card:hover .mi-price{color:rgba(255,255,255,0.6)}
+.menu-emoji{font-size:1.8rem;margin-bottom:18px;display:block;transition:transform 0.3s}
+.menu-card:hover .menu-emoji{transform:scale(1.15) rotate(6deg)}
+.mi-name{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:400;color:var(--dark);margin-bottom:10px;transition:color 0.3s}
+.mi-desc{font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:22px;transition:color 0.3s}
+.mi-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--orange);transition:color 0.3s}
+
+/* VIBES */
+.vibes{background:var(--dark);padding:120px 60px}
+.vibes-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center}
+.vibes-title{font-family:'Playfair Display',serif;font-size:clamp(38px,4.5vw,60px);font-weight:400;font-style:italic;color:var(--white);line-height:1.2;margin:14px 0 28px}
+.vibes-title em{color:var(--orange-light)}
+.vibes-body{font-size:0.87rem;font-weight:300;line-height:1.9;color:rgba(253,250,244,0.42);margin-bottom:36px}
+.vibes-link{display:inline-flex;align-items:center;gap:12px;font-family:'DM Sans',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--orange-light);text-decoration:none;transition:gap 0.3s}
+.vibes-link:hover{gap:20px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:4px}
+.mi-box{position:relative;overflow:hidden;cursor:pointer}
+.mi-box:first-child{grid-row:span 2}
+.mi-bg{width:100%;height:100%;transition:transform 0.6s cubic-bezier(0.76,0,0.24,1);display:flex;align-items:center;justify-content:center}
+.mi-box:hover .mi-bg{transform:scale(1.06)}
+.mb1{background:linear-gradient(145deg,#3d2416,#8b5a2b)}
+.mb2{background:linear-gradient(145deg,#d45d2a,#e8835a)}
+.mb3{background:linear-gradient(145deg,#1a0e06,#3d2416)}
+.mi-icon{font-size:44px;opacity:0.28}
+.mi-lbl{position:absolute;bottom:14px;left:14px;font-family:'Instrument Serif',serif;font-style:italic;font-size:0.95rem;color:rgba(255,255,255,0.65)}
+
+/* VISIT */
+.visit{background:var(--cream);padding:120px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.visit-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,7vw,88px);color:var(--dark);line-height:0.9;margin-bottom:48px}
+.hrs{border-collapse:collapse;width:100%}
+.hrs tr{border-bottom:1px solid rgba(0,0,0,0.07)}
+.hrs td{padding:16px 0;font-family:'DM Sans',sans-serif;font-size:0.87rem;font-weight:300;color:var(--brown)}
+.hrs td:last-child{text-align:right;font-weight:400;color:var(--dark)}
+.hrs tr.today td{color:var(--orange)}
+.map-block{background:var(--dark);height:280px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.map-block::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(212,93,42,0.22) 0%,transparent 65%)}
+.map-text{font-family:'Instrument Serif',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,0.65);position:relative;z-index:1}
+.map-addr{font-family:'DM Sans',sans-serif;font-size:0.74rem;font-weight:300;letter-spacing:0.1em;color:rgba(255,255,255,0.3);text-align:center;position:relative;z-index:1}
+.map-btn{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--orange-light);text-decoration:none;border:1px solid rgba(212,93,42,0.38);padding:12px 26px;position:relative;z-index:1;transition:all 0.3s}
+.map-btn:hover{background:var(--orange);color:var(--white);border-color:var(--orange)}
+.visit-r{padding-top:80px}
+.c-block{margin-bottom:40px}
+.c-lbl{font-family:'DM Sans',sans-serif;font-size:0.6rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.c-val{font-family:'Playfair Display',serif;font-size:1.28rem;font-weight:400;color:var(--dark)}
+
+/* FOOTER */
+footer{background:var(--dark);padding:56px 60px;display:flex;justify-content:space-between;align-items:center}
+.foot-logo{font-family:'Instrument Serif',serif;font-size:1.6rem;font-style:italic;color:rgba(245,239,224,0.7)}
+.foot-copy{font-family:'DM Sans',sans-serif;font-size:0.66rem;font-weight:300;letter-spacing:0.15em;color:rgba(255,255,255,0.16)}
+.foot-links{display:flex;gap:24px}
+.foot-links a{font-family:'DM Sans',sans-serif;font-size:0.66rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.26);text-decoration:none;transition:color 0.3s}
+.foot-links a:hover{color:var(--orange-light)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 0.85s ease,transform 0.85s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:22px 28px}
+  .nav-links,.float-l,.float-r{display:none}
+  .hero-title{font-size:clamp(80px,22vw,160px)}
+  .about,.vibes-inner,.visit{grid-template-columns:1fr}
+  .about-l,.about-r{padding:72px 28px}
+  .menu,.vibes,.visit{padding:80px 28px}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-header{flex-direction:column;align-items:flex-start;gap:24px}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:44px 28px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Cafe Here &amp; Now</div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibes">Vibes</a></li>
+    <li><a href="#visit">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-lines"></div>
+
+  <div class="float-l"><p class="vtext">Est. HSR Layout &middot; Bengaluru</p></div>
+  <div class="float-r">
+    <div class="rating-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+    <div class="rating-sub">Hidden Gem<br>of HSR</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span></span>All Day Breakfast &middot; HSR Layout<span></span>
+    </div>
+    <h1 class="hero-title">
+      HERE
+      <span class="title-hollow">&amp;</span>
+      <span class="title-serif">Now.</span>
+    </h1>
+    <div class="hero-tags">
+      <span class="tag-pill hot">All Day Breakfast</span>
+      <span class="tag-pill">Calvin &amp; Hobbes Walls</span>
+      <span class="tag-pill hot">Foosball &middot; Carrom</span>
+      <span class="tag-pill">Outdoor Seating</span>
+    </div>
+    <div class="hero-cta-row">
+      <a href="#menu" class="btn-primary">See the Menu &rarr;</a>
+      <a href="#about" class="btn-ghost">Our Story &darr;</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span class="scroll-lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="mdot"></span>All Day English Breakfast</span>
+    <span class="marquee-item"><span class="mdot"></span>Calvin &amp; Hobbes Walls</span>
+    <span class="marquee-item"><span class="mdot"></span>HSR Layout&rsquo;s Hidden Gem</span>
+    <span class="marquee-item"><span class="mdot"></span>Foosball &amp; Carrom</span>
+    <span class="marquee-item"><span class="mdot"></span>Cold Coffee Done Right</span>
+    <span class="marquee-item"><span class="mdot"></span>Outdoor + Indoor Seating</span>
+    <span class="marquee-item"><span class="mdot"></span>All Day English Breakfast</span>
+    <span class="marquee-item"><span class="mdot"></span>Calvin &amp; Hobbes Walls</span>
+    <span class="marquee-item"><span class="mdot"></span>HSR Layout&rsquo;s Hidden Gem</span>
+    <span class="marquee-item"><span class="mdot"></span>Foosball &amp; Carrom</span>
+    <span class="marquee-item"><span class="mdot"></span>Cold Coffee Done Right</span>
+    <span class="marquee-item"><span class="mdot"></span>Outdoor + Indoor Seating</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-l">
+    <div class="sec-num reveal">01 &mdash; Our Story</div>
+    <h2 class="about-title reveal">A dream brewed by<br><strong>three people</strong><br>who meant it.</h2>
+    <p class="about-body reveal">Cafe Here &amp; Now is a cubicle-to-kitchen story. Three passionate youngsters who quit the hustle to create a place where you could simply be &mdash; present, unhurried, warm. Tucked behind a nondescript entrance, what waits above the stairs is something beautiful.</p>
+    <div class="about-stats reveal">
+      <div><div class="stat-n">3</div><div class="stat-l">Founders</div></div>
+      <div><div class="stat-n">1</div><div class="stat-l">Hidden Gem</div></div>
+      <div><div class="stat-n">&infin;</div><div class="stat-l">Good Mornings</div></div>
+    </div>
+  </div>
+  <div class="about-r">
+    <div class="quote-block reveal">
+      <p class="quote-text">&ldquo;Don&rsquo;t wait for the perfect moment. Take the moment &mdash; and make it perfect, right here, right now.&rdquo;</p>
+      <p class="quote-author">&mdash; The vibe of this place</p>
+    </div>
+    <ul class="feats reveal">
+      <li><span class="fi">&#9749;</span><span>Specialty coffee and teas brewed to your exact mood, whether you&rsquo;re nursing a Monday or celebrating nothing at all.</span></li>
+      <li><span class="fi">&#127859;</span><span>All-day English breakfast &mdash; eggs, mushrooms, toast, the works. Because breakfast should never have a curfew.</span></li>
+      <li><span class="fi">&#127922;</span><span>Foosball, Carrom, and doodle books on every table. Come alone, leave with a story.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <div class="sec-lbl">02 &mdash; What We Serve</div>
+      <h2 class="sec-title">The Menu</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active">Breakfast</button>
+      <button class="tab-btn">Drinks</button>
+      <button class="tab-btn">Bites</button>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card"><span class="menu-emoji">&#127859;</span><h3 class="mi-name">Sunshine on a Pan</h3><p class="mi-desc">Fried eggs with saut&eacute;ed mushrooms, greens, and buttered toast. The kind of plate that fixes everything.</p><span class="mi-price">&#8377;220</span></div>
+    <div class="menu-card"><span class="menu-emoji">&#129370;</span><h3 class="mi-name">Egg Pops</h3><p class="mi-desc">Deep fried boiled eggs, yolk-dusted and crowned with creamy mayo. A must-try. No compromises.</p><span class="mi-price">&#8377;160</span></div>
+    <div class="menu-card"><span class="menu-emoji">&#129386;</span><h3 class="mi-name">Grilled Club Sandwich</h3><p class="mi-desc">Lightly grilled, layered perfectly. The sandwich that makes you cancel your plans to stay longer.</p><span class="mi-price">&#8377;190</span></div>
+    <div class="menu-card"><span class="menu-emoji">&#129383;</span><h3 class="mi-name">Nutella Pancakes</h3><p class="mi-desc">Fluffy stacks drizzled in Nutella, dusted in sugar. Order these on bad days. Works every time.</p><span class="mi-price">&#8377;210</span></div>
+    <div class="menu-card"><span class="menu-emoji">&#9749;</span><h3 class="mi-name">Cold Coffee</h3><p class="mi-desc">Thick, bold, and iced the right way. Made to linger over for at least an hour without guilt.</p><span class="mi-price">&#8377;140</span></div>
+    <div class="menu-card"><span class="menu-emoji">&#129380;</span><h3 class="mi-name">Nutella Shake</h3><p class="mi-desc">A perfect blend of Nutella and milk with a layer of cream on top. Dessert that drinks like a shake.</p><span class="mi-price">&#8377;180</span></div>
+  </div>
+</section>
+
+<!-- VIBES -->
+<section class="vibes" id="vibes">
+  <div class="vibes-inner">
+    <div>
+      <div class="sec-lbl reveal">03 &mdash; The Atmosphere</div>
+      <h2 class="vibes-title reveal">White walls.<br><em>Orange souls.</em><br>Calvin &amp; Hobbes.</h2>
+      <p class="vibes-body reveal">Step past the unassuming entrance, climb the stairs, and the whole city disappears. White walls, abstract art, warm lighting, and the sound of foosball somewhere in the background. Outdoor tables for when Bengaluru&rsquo;s weather cooperates. Indoor coziness when it doesn&rsquo;t.</p>
+      <a href="#visit" class="vibes-link reveal">Come find us &rarr;</a>
+    </div>
+    <div class="mosaic reveal">
+      <div class="mi-box"><div class="mi-bg mb1"><span class="mi-icon">&#9749;</span></div><span class="mi-lbl">The Corner Table</span></div>
+      <div class="mi-box"><div class="mi-bg mb2"><span class="mi-icon">&#127922;</span></div><span class="mi-lbl">Game Time</span></div>
+      <div class="mi-box"><div class="mi-bg mb3"><span class="mi-icon">&#127807;</span></div><span class="mi-lbl">The Terrace</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div>
+    <div class="sec-lbl reveal">04 &mdash; Find Us</div>
+    <h2 class="visit-title reveal">Hours &amp;<br>Location</h2>
+    <table class="hrs reveal">
+      <tr class="today"><td>Monday &ndash; Friday</td><td>8:00 AM &ndash; 10:00 PM</td></tr>
+      <tr><td>Saturday</td><td>8:00 AM &ndash; 11:00 PM</td></tr>
+      <tr><td>Sunday</td><td>9:00 AM &ndash; 10:00 PM</td></tr>
+    </table>
+  </div>
+  <div class="visit-r">
+    <div class="map-block reveal">
+      <span style="font-size:44px;position:relative;z-index:1;">&#128205;</span>
+      <p class="map-text">Opposite BDA Complex</p>
+      <p class="map-addr">Sector 6, HSR Layout<br>Bengaluru, Karnataka 560102</p>
+      <a href="https://maps.google.com" class="map-btn" target="_blank">Open in Maps &rarr;</a>
+    </div>
+    <div style="margin-top:44px">
+      <div class="c-block reveal"><div class="c-lbl">Reservations &amp; Enquiries</div><div class="c-val">@cafehereandnow</div></div>
+      <div class="c-block reveal"><div class="c-lbl">Find us on</div><div class="c-val" style="font-size:0.92rem;font-family:'DM Sans',sans-serif;font-weight:300;color:var(--muted)">Swiggy &middot; Zomato &middot; Instagram</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Here &amp; Now.</div>
+  <div class="foot-copy">&copy; 2025 Cafe Here &amp; Now &middot; HSR Layout, Bengaluru</div>
+  <div class="foot-links">
+    <a href="#">Instagram</a>
+    <a href="#">Zomato</a>
+    <a href="#">Swiggy</a>
+  </div>
+</footer>
+
+<script>
+const revEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 75);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revEls.forEach(r => io.observe(r));
+
+document.querySelectorAll('.tab-btn').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
